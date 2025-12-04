@@ -1,0 +1,97 @@
+<odoo>
+    <!-- Fabric Detail Tree View -->
+    <record id="fabric_detail_view_tree" model="ir.ui.view">
+        <field name="name">fabric.detail.tree</field>
+        <field name="model">fabric.detail</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="color_code_name"/>
+                <field name="color_name"/>
+                <field name="fabric_code"/>
+                <field name="rolls_no"/>
+                <field name="display_raw_quantity" string="الكمية"/>
+                <field name="price"/>
+<!--                <field name="price_b"/>-->
+<!--                <field name="price_c"/>-->
+            </tree>
+        </field>
+    </record>
+
+    <!-- Fabric Detail Form View -->
+    <record id="fabric_detail_view_form" model="ir.ui.view">
+        <field name="name">fabric.detail.form</field>
+        <field name="model">fabric.detail</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="fabric_id"/>
+                            <field name="color_code"/>
+                            <field name="color_code_name"/>
+                            <field name="color_name"/>
+                            <field name="rolls_no"/>
+                        </group>
+                        <group>
+                            <field name="raw_quantity"/>
+                            <field name="measurement_unit"/>
+                            <field name="min_quantity"/>
+                            <field name="display_raw_quantity" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <separator string="الأسعار" colspan="2"/>
+                    <group col="3">
+                        <field name="price"/>
+<!--                        <field name="price_b"/>-->
+<!--                        <field name="price_c"/>-->
+                    </group>
+
+                    <separator string="المخزون حسب المخازن" colspan="2"/>
+                    <field name="warehouse_stock_ids" readonly="1">
+                        <tree>
+                            <field name="warehouse_id"/>
+                            <field name="rolls_no"/>
+                            <field name="raw_quantity"/>
+                            <field name="measurement_unit" invisible="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Fabric Detail Search View -->
+    <record id="fabric_detail_view_search" model="ir.ui.view">
+        <field name="name">fabric.detail.search</field>
+        <field name="model">fabric.detail</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="fabric_code"/>
+                <field name="color_name"/> <group expand="0" string="Group By">
+                    <filter name="group_by_fabric" string="القماش" context="{'group_by':'fabric_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Fabric Detail Menu Item -->
+    <record id="action_fabric_detail" model="ir.actions.act_window">
+        <field name="name">Fabric Details</field>
+        <field name="res_model">fabric.detail</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_fabric_detail"
+        name="تفاصيل اللون"
+        parent="fabric_details_menu"
+        action="action_fabric_detail"
+    />
+</odoo>

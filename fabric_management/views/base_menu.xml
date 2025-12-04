@@ -1,0 +1,34 @@
+<odoo>
+    <!-- Root menu -->
+    <menuitem
+        id="fabric_details_root_menu"
+        name="معلومات الأقمشة"
+    />
+
+    <!-- Child 1: Shipments (used later) -->
+    <menuitem
+        id="fabric_menu"
+        name="العمليات اللوجستية"
+        parent="fabric_details_root_menu"
+    />
+
+    <!-- Child 2: Fabric Details (will hold fabric & fabric.detail) -->
+    <menuitem
+        id="fabric_details_menu"
+        name="بيانات أساسية للأقمشة"
+        parent="fabric_details_root_menu"
+    />
+
+     <menuitem
+        id="fabric_sales_menu"
+        name="مبيعات الأقمشة"
+        parent="fabric_details_root_menu"
+    />
+
+    <menuitem
+        id="menu_client_root"
+        name="إدارة العملاء"
+        parent="fabric_details_root_menu"
+    />
+
+</odoo>

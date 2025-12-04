@@ -1,0 +1,135 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<odoo>-->
+<!--    &lt;!&ndash; ========================================================= &ndash;&gt;-->
+<!--    &lt;!&ndash;  TREE VIEW                                                 &ndash;&gt;-->
+<!--    &lt;!&ndash; ========================================================= &ndash;&gt;-->
+<!--    <record id="view_fabric_sale_order_tree" model="ir.ui.view">-->
+<!--        <field name="name">fabric.sale.order.tree</field>-->
+<!--        <field name="model">fabric.sale.order</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree>-->
+<!--                <field name="name"/>-->
+<!--                <field name="client_id"/>-->
+<!--                <field name="date_order"/>-->
+<!--                <field name="state"/>-->
+<!--                <field name="amount_total"/>-->
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+<!--    &lt;!&ndash; ========================================================= &ndash;&gt;-->
+<!--    &lt;!&ndash;  FORM VIEW                                                 &ndash;&gt;-->
+<!--    &lt;!&ndash; ========================================================= &ndash;&gt;-->
+<!--    <record id="view_fabric_sale_order_form" model="ir.ui.view">-->
+<!--        <field name="name">fabric.sale.order.form</field>-->
+<!--        <field name="model">fabric.sale.order</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form create="1" edit="1">-->
+
+<!--                &lt;!&ndash; &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; Header &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; &ndash;&gt;-->
+<!--                <header>-->
+<!--                    <button name="action_confirm" type="object"-->
+<!--                            string="تأكيد" states="draft"-->
+<!--                            class="btn-primary"/>-->
+<!--                    <button name="action_deliver" type="object"-->
+<!--                            string="تم التسليم" states="confirmed"/>-->
+<!--                    <button name="action_cancel" type="object"-->
+<!--                            string="إلغاء" states="draft,confirmed"-->
+<!--                            class="btn-secondary"/>-->
+
+<!--                    <field name="state" widget="statusbar"-->
+<!--                           statusbar_visible="draft,confirmed,delivered,cancelled"/>-->
+<!--                </header>-->
+
+<!--                &lt;!&ndash; &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; Sheet &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; &ndash;&gt;-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <group>-->
+<!--                            <field name="name" readonly="1"/>-->
+<!--                            <field name="client_id" required="1"/>-->
+<!--                            <field name="date_order"/>-->
+<!--                        </group>-->
+
+<!--                        <group>-->
+<!--                            <field name="payment_method"/>-->
+<!--                            <field name="discount_amount"/>-->
+<!--                            <field name="shipping_cost"/>-->
+<!--                            <field name="amount_paid"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+
+<!--                    &lt;!&ndash; &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; Lines &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; &ndash;&gt;-->
+<!--                    <notebook>-->
+<!--                        <page string="بنود الطلب">-->
+<!--                            <field name="line_ids">-->
+<!--                                <tree editable="bottom">-->
+<!--                                    <field name="shipment_line_id"/>-->
+<!--                                    <field name="barcode" readonly="1"/>-->
+<!--                                    <field name="fabric_id" readonly="1"/>-->
+<!--                                    <field name="fabric_detail_id" readonly="1"/>-->
+<!--                                    <field name="rolls"/>-->
+<!--                                    <field name="price_unit"/>-->
+<!--                                    <field name="price_subtotal" readonly="1"/>-->
+<!--                                </tree>-->
+<!--                            </field>-->
+<!--                        </page>-->
+
+<!--                        <page string="ملخص">-->
+<!--                            <group>-->
+<!--                                <field name="total_length" readonly="1"/>-->
+<!--                                <field name="total_rolls" readonly="1"/>-->
+<!--                                <field name="total_subtotal" readonly="1"/>-->
+<!--                                <field name="amount_total" readonly="1"/>-->
+<!--                                <field name="amount_due" readonly="1"/>-->
+<!--                            </group>-->
+<!--                        </page>-->
+
+<!--                        <page string="ملاحظات">-->
+<!--                            <field name="note"/>-->
+<!--                        </page>-->
+<!--                    </notebook>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+<!--    &lt;!&ndash; ========================================================= &ndash;&gt;-->
+<!--    &lt;!&ndash;  SALE ORDER LINES TREE (for m2o selection)                 &ndash;&gt;-->
+<!--    &lt;!&ndash; ========================================================= &ndash;&gt;-->
+<!--    <record id="view_fabric_sale_order_line_tree" model="ir.ui.view">-->
+<!--        <field name="name">fabric.sale.order.line.tree</field>-->
+<!--        <field name="model">fabric.sale.order.line</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree>-->
+<!--                <field name="shipment_line_id"/>-->
+<!--                <field name="barcode"/>-->
+<!--                <field name="fabric_id"/>-->
+<!--                <field name="fabric_detail_id"/>-->
+<!--                <field name="rolls"/>-->
+<!--                <field name="price_unit"/>-->
+<!--                <field name="price_subtotal"/>-->
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_fabric_sale_order" model="ir.actions.act_window">-->
+<!--        <field name="name">طلبات مبيعات الأقمشة</field>-->
+<!--        <field name="res_model">fabric.sale.order</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
+<!--        <field name="help" type="html">-->
+<!--            <p class="o_view_nocontent_smiling_face">-->
+<!--                أنشئ أول طلب بيع قماش.-->
+<!--            </p>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--     <menuitem-->
+<!--        id="menu_fabric_sales_orders"-->
+<!--        name="طلبات المبيعات"-->
+<!--        parent="fabric_sales_menu"-->
+<!--        action="action_fabric_sale_order"-->
+<!--    />-->
+
+<!--</odoo>-->

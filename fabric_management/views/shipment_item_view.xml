@@ -1,0 +1,124 @@
+<odoo>
+    <data>
+        <!-- 1. Fabric Shipment Line Form View -->
+        <record id="fabric_shipment_line_view_form" model="ir.ui.view">
+            <field name="name">fabric.shipment.line.view.form</field>
+            <field name="model">fabric.shipment.line</field>
+            <field name="arch" type="xml">
+                <form string="بند شحنة القماش">
+                    <header>
+                        <!-- Validate Button -->
+                        <button name="action_validate_line" type="object"
+                                string="مراجعة وتوثيق" class="oe_highlight"
+                                modifiers="{'invisible': [('state', '!=', 'draft')]}"
+                                help="يقوم بربط البند ببيانات القماش واللون الأساسية."/>
+
+                        <!-- Receive Button -->
+                        <button name="mark_received" type="object"
+                                string="تأكيد الاستلام" class="oe_highlight"
+                                modifiers="{'invisible': [('state', '!=', 'validated')]}"
+                                help="يؤكد استلام البند في المخزن المحدد."/>
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,validated,received"/>
+                    </header>
+
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="barcode" placeholder="أدخل الباركود هنا"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="بيانات أساسية">
+                                <field name="shipment_id" readonly="1"/>
+                                <field name="roll_no"/>
+                                <!-- Fixed readonly modifier -->
+                                <field name="warehouse_id" modifiers="{'readonly': [('state','not in',['draft','validated'])]}"/>
+                            </group>
+                            <group string="الأوزان والأبعاد">
+                                <field name="length"/>
+                                <field name="width"/>
+                                <field name="net_weight"/>
+                                <field name="gross_weight"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="الربط والحسابات" name="linkage_calculations">
+                                <group string="نتائج الربط">
+                                    <field name="fabric_id"/>
+                                    <field name="fabric_detail_id"/>
+                                </group>
+                                <group string="الحسابات الديناميكية">
+                                    <field name="GLM"/>
+                                    <field name="GSM"/>
+                                </group>
+                            </page>
+
+                            <page string="بيانات مصدر الملف" name="source_data">
+                                <group>
+                                    <field name="fabric_code_in"/>
+                                    <field name="fabric_name_in"/>
+                                    <field name="color_code_in"/>
+                                    <field name="color_name_in"/>
+                                </group>
+                            </page>
+
+                            <page string="التتبع والأخطاء" name="tracking_errors">
+                                <group>
+                                    <field name="scan_date"/>
+                                    <field name="scan_user_id"/>
+                                    <field name="stock_updated"/>
+                                </group>
+                                <group string="رسالة الخطأ" modifiers="{'invisible': [('error_message','=',False)]}">
+                                    <field name="error_message" nolabel="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- 2. Fabric Shipment Line Tree View -->
+        <record id="fabric_shipment_line_view_tree" model="ir.ui.view">
+            <field name="name">fabric.shipment.line.view.tree</field>
+            <field name="model">fabric.shipment.line</field>
+            <field name="arch" type="xml">
+                <tree string="بند شحنة القماش" decoration-success="state == 'received'" decoration-danger="state == 'error'">
+                    <field name="barcode"/>
+                    <field name="shipment_id"/>
+                    <field name="fabric_id"/>
+                    <field name="fabric_detail_id"/>
+                    <field name="length" sum="Total Length"/>
+                    <field name="net_weight" sum="Total Net Weight"/>
+                    <field name="GLM" avg="Average GLM"/>
+                    <field name="GSM" avg="Average GSM"/>
+                    <field name="warehouse_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- 3. Action Window -->
+        <record id="action_fabric_shipment_line" model="ir.actions.act_window">
+            <field name="name">بند شحنات القماش</field>
+            <field name="res_model">fabric.shipment.line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    إنشاء بند شحنة قماش جديد
+                </p>
+            </field>
+        </record>
+
+        <!-- 4. Menu Item -->
+        <menuitem
+            id="menu_fabric_shipment_line"
+            name="الشحنات"
+            parent="fabric_menu"
+            action="action_fabric_shipment_line"
+        />
+    </data>
+</odoo>

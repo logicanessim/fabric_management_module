@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_payment_method_tree" model="ir.ui.view">
+        <field name="name">payment.method.tree</field>
+        <field name="model">fabric.payment.method</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_payment_method_form" model="ir.ui.view">
+        <field name="name">payment.method.form</field>
+        <field name="model">fabric.payment.method</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payment_method" model="ir.actions.act_window">
+        <field name="name">Payment Method</field>
+        <field name="res_model">fabric.payment.method</field>
+    </record>
+
+    <menuitem
+        id="menu_payment_method"
+        name="Payment Method"
+        parent="fabric_sales_menu"
+        action="action_payment_method"
+    />
+
+</odoo>

@@ -1,0 +1,186 @@
+<odoo>
+    <record id="fabric_shipment_view_tree" model="ir.ui.view">
+        <field name="name">fabric.shipment.tree</field>
+        <field name="model">fabric.shipment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                 <field name="shipment_name"/>
+                <field name="state"/>
+                <field name="total_rolls"/>
+                <field name="received_lines"/>
+                <field name="total_raw_quantity"/>
+                <field name="receipt_date"/>
+                <field name="note" optional="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="fabric_shipment_view_form" model="ir.ui.view">
+        <field name="name">fabric.shipment.form</field>
+        <field name="model">fabric.shipment</field>
+        <field name="arch" type="xml">
+            <form string="شحنة قماش">
+                <header>
+                    <button name="action_import_manifest"
+                            type="object"
+                            string="استيراد الملف"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_set_receiving"
+                            type="object"
+                            string="بدء الاستلام"
+                            class="btn-secondary"
+                            invisible="state != 'imported'"/>
+                    <button name="action_finalize_receipt"
+                            type="object"
+                            string="إنهاء الاستلام"
+                            class="btn-success"
+                            invisible="state != 'receiving'"/>
+                    <button name="action_reset_to_draft"
+                            type="object"
+                            string="إعادة إلى مسودة"
+                            class="btn-secondary"
+                            invisible="state not in ['draft', 'imported', 'receiving']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,imported,receiving,received,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="shipment_name"/>
+                            <field name="receipt_date" readonly="1"/>
+                            <field name="total_rolls" readonly="1"/>
+                            <field name="received_lines" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="manifest_file" filename="manifest_filename" readonly="state != 'draft'" />
+                            <field name="manifest_filename" invisible="1"/>
+
+                            <field name="total_raw_quantity" readonly="1"/>
+                            <field name="warehouse_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="ملاحظات إضافية..."/>
+                    <notebook>
+                        <page string="بنود الشحنة">
+                            <field name="line_ids" context="{'default_shipment_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="barcode" />
+                                    <field name="fabric_id" readonly="1"/>
+                                    <field name="fabric_detail_id" readonly="1"/>
+                                    <field name="warehouse_id"/>
+                                    <field name="length"/>
+                                    <field name="net_weight"/>
+                                    <field name="gross_weight"/>
+                                    <field name="width" optional="1"/>
+                                    <field name="GLM" optional="1"/>
+                                    <field name="GSM" optional="1"/>
+                                    <field name="GLM_gross" optional="1"/>
+                                    <field name="GSM_gross" optional="1"/>
+                                    <field name="roll_no" optional="1"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="error_message" invisible="1"/>
+                                    <button name="mark_received"
+                                            type="object"
+                                            string="تأكيد الاستلام"
+                                            class="btn-primary"
+                                            icon="fa-check"
+                                            invisible="state == 'received'"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="ملخص الشحنة (نوع القماش)">
+                            <field name="fabric_summary_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="fabric_id"/>
+                                    <field name="total_rolls" string="إجمالي اللفات"/>
+                                    <field name="total_raw_quantity" string="إجمالي الكمية (خام)"/>
+                                    <field name="total_glm" string="إجمالي GLM"/>
+                                    <field name="total_gsm" string="إجمالي GSM"/>
+                                    <field name="received_rolls" string="لفات مستلمة"/>
+                                    <field name="received_quantity" string="كمية مستلمة"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="ملخص (القماش واللون)">
+                            <field name="fabric_detail_summary_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="fabric_id"/>
+                                    <field name="fabric_detail_id"/>
+                                    <field name="total_rolls" string="إجمالي اللفات"/>
+                                    <field name="total_raw_quantity" string="إجمالي الكمية (خام)"/>
+                                    <field name="total_glm" string="إجمالي GLM"/>
+                                    <field name="total_gsm" string="إجمالي GSM"/>
+                                    <field name="received_rolls" string="لفات مستلمة"/>
+                                    <field name="received_quantity" string="كمية مستلمة"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="بنود لم يتم استلامها">
+                            <field name="not_received_line_ids" readonly="1" nolabel="1">
+                                <tree>
+                                    <field name="barcode"/>
+                                    <field name="fabric_id"/>
+                                    <field name="fabric_detail_id"/>
+                                    <field name="length"/>
+                                    <field name="roll_no"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="ملخص حسب المخزن">
+                            <field name="warehouse_summary_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="warehouse_id"/>
+                                    <field name="received_rolls" string="لفات مستلمة"/>
+                                    <field name="received_quantity" string="كمية مستلمة"/>
+                                    <field name="received_glm" string="GLM المستلم"/>
+                                    <field name="received_gsm" string="GSM المستلم"/>
+                                </tree>
+                            </field>
+                        </page>
+
+
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="fabric_shipment_view_search" model="ir.ui.view">
+        <field name="name">fabric.shipment.search</field>
+        <field name="model">fabric.shipment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="state"/>
+                <filter string="تم الاستلام" name="received" domain="[('state','=','received')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fabric_shipment" model="ir.actions.act_window">
+        <field name="name">Shipments</field>
+        <field name="res_model">fabric.shipment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_fabric_shipment"
+        name="الشحنات"
+        parent="fabric_menu"
+        action="action_fabric_shipment"
+        sequence="1"
+    />
+</odoo>

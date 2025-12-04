@@ -1,0 +1,71 @@
+<odoo>
+    <record id="fabric_warehouse_view_tree" model="ir.ui.view">
+        <field name="name">fabric.warehouse.tree</field>
+        <field name="model">fabric.warehouse</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="location"/>
+                <field name="total_rolls" widget="float" string="إجمالي اللفات"/>
+                <field name="total_raw_quantity" widget="float" string="إجمالي الخام"/>
+                <field name="active" optional="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="fabric_warehouse_view_form" model="ir.ui.view">
+        <field name="name">fabric.warehouse.form</field>
+        <field name="model">fabric.warehouse</field>
+        <field name="arch" type="xml">
+            <form string="مخزن الأقمشة">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="total_rolls" readonly="1"/>
+                            <field name="total_raw_quantity" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="note"/>
+                    <notebook>
+                        <page string="الأرصدة">
+                            <field name="stock_ids" readonly="1">
+                                <tree>
+                                    <field name="fabric_id"/>
+                                    <field name="color_name"/>
+                                    <field name="rolls_no" string="إلتوب"/>
+                                    <field name="raw_quantity"/>
+                                    <field name="measurement_unit" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fabric_warehouse" model="ir.actions.act_window">
+        <field name="name">Warehouses</field>
+        <field name="res_model">fabric.warehouse</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_fabric_warehouse"
+        name="المخازن"
+        parent="fabric_menu"
+        action="action_fabric_warehouse"
+        sequence="5"
+    />
+</odoo>
+
+
+
+
